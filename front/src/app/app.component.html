@@ -1,0 +1,100 @@
+<div class="contenedor">
+
+  <h1>Gestión de Productos</h1>
+
+  <form class="formulario">
+
+    <input
+      type="text"
+      placeholder="Ingrese el código del producto"
+      [(ngModel)]="producto.codigo"
+      name="codigo">
+
+    <input
+      type="text"
+      placeholder="Ingrese el nombre del producto"
+      [(ngModel)]="producto.nombre"
+      name="nombre">
+
+    <input
+      type="text"
+      placeholder="Ingrese una descripción"
+      [(ngModel)]="producto.descripcion"
+      name="descripcion">
+
+    <input
+      type="number"
+      placeholder="Ingrese el precio"
+      [(ngModel)]="producto.precio"
+      name="precio">
+
+    <input
+      type="number"
+      placeholder="Ingrese la cantidad disponible"
+      [(ngModel)]="producto.cantidad"
+      name="cantidad">
+
+    <select
+      [(ngModel)]="producto.estado"
+      name="estado">
+
+      <option value="">Seleccione un estado</option>
+      <option value="Activo">Activo</option>
+      <option value="Inactivo">Inactivo</option>
+
+    </select>
+
+    <button type="button" (click)="guardar()">
+      {{ editando ? 'Actualizar' : 'Guardar' }}
+    </button>
+
+  </form>
+
+  <table>
+
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Código</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      <tr *ngFor="let p of productos">
+
+        <td>{{p.id}}</td>
+        <td>{{p.codigo}}</td>
+        <td>{{p.nombre}}</td>
+        <td>{{p.precio}}</td>
+        <td>{{p.cantidad}}</td>
+        <td>{{p.estado}}</td>
+
+        <td>
+
+          <button
+            class="btn-editar"
+            (click)="editar(p)">
+            Editar
+          </button>
+
+          <button
+            class="btn-eliminar"
+            (click)="eliminar(p.id!)">
+            Eliminar
+          </button>
+
+        </td>
+
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
